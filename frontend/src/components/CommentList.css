@@ -1,0 +1,59 @@
+.comment-list {
+  margin-top: 1.5rem;
+}
+
+.comment {
+  background: #f7fafc;
+  border-radius: 8px;
+  padding: 1.25rem;
+  margin-bottom: 1rem;
+  border: 1px solid #e2e8f0;
+  transition: box-shadow 0.2s;
+}
+
+.comment:hover {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.comment-flagged {
+  background: #fff5f7;
+  border-color: #feb2b2;
+  border-left: 4px solid #fc8181;
+}
+
+.flagged-badge {
+  display: inline-block;
+  background: #fed7d7;
+  color: #c53030;
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+}
+
+.comment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.comment-author {
+  font-weight: 600;
+  color: #2d3748;
+  font-size: 1rem;
+}
+
+.comment-date {
+  font-size: 0.875rem;
+  color: #718096;
+}
+
+.comment-text {
+  color: #4a5568;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+

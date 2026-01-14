@@ -1,0 +1,23 @@
+# Development dependencies
+-r requirements.txt
+
+# Testing
+pytest==7.4.3
+pytest-django==4.7.0
+pytest-cov==4.1.0
+coverage==7.3.4
+
+# Code Quality
+flake8==7.0.0
+black==23.12.1
+isort==5.13.2
+mypy==1.8.0
+
+# Debugging
+ipython==8.19.0
+django-debug-toolbar==4.2.0
+
+# Documentation
+sphinx==7.2.6
+sphinx-rtd-theme==2.0.0
+

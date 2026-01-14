@@ -1,0 +1,10 @@
+Django==5.0.1
+djangorestframework==3.14.0
+django-cors-headers==4.3.1
+python-dotenv==1.0.0
+gunicorn==21.2.0
+
+# Optional dependencies:
+# - psycopg2-binary: Only needed if using PostgreSQL (default is SQLite)
+# - transformers & torch: Only needed for ML-based classification (default is rule-based)
+

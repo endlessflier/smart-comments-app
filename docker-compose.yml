@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: smart-comments-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DEBUG=True
+      - SECRET_KEY=your-secret-key-change-in-production
+      - ALLOWED_HOSTS=localhost,127.0.0.1,backend
+      - CORS_ALLOWED_ORIGINS=http://localhost:3000,http://localhost:80,http://frontend
+      - CLASSIFICATION_MODE=rule_based
+    volumes:
+      - ./backend:/app
+      - backend-static:/app/staticfiles
+    networks:
+      - smart-comments-network
+    command: sh -c "python manage.py migrate && python manage.py seed_data && gunicorn smart_comments.wsgi:application --bind 0.0.0.0:8000 --reload"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: smart-comments-frontend
+    ports:
+      - "3000:80"
+    environment:
+      - REACT_APP_API_URL=http://localhost:8000/api
+    depends_on:
+      - backend
+    networks:
+      - smart-comments-network
+
+volumes:
+  backend-static:
+
+networks:
+  smart-comments-network:
+    driver: bridge
+
